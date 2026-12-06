@@ -121,7 +121,7 @@ public sealed class SampleController : Controller
     // Both of them can be filtered with a tag assigned to it. The tag comes from OC taxonomy.
     // It uses data from Income and Expense content types stored in db as dataset to it.
     // /Lombiq.ChartJs.Samples/Sample/History
-    public async Task<IActionResult> History(string incomeTag = null, string expenseTag = null)
+    public async Task<IActionResult> History(string? incomeTag = null, string? expenseTag = null)
     {
         if (!ModelState.IsValid) return BadRequest(ModelState);
 
