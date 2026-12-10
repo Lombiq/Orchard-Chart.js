@@ -171,8 +171,8 @@ public sealed class SampleController : Controller
             },
             IncomeTerms = await _contentManager.GetTaxonomyTermsDisplayTextsAsync(ContentItemIds.IncomeTagsTaxonomy),
             ExpenseTerms = await _contentManager.GetTaxonomyTermsDisplayTextsAsync(ContentItemIds.ExpenseTagsTaxonomy),
-            IncomeTag = incomeTag,
-            ExpenseTag = expenseTag,
+            IncomeTag = incomeTag ?? "*",
+            ExpenseTag = expenseTag ?? "*",
         });
         // NEXT STATION: Go to Views/History.cshtml.
     }
