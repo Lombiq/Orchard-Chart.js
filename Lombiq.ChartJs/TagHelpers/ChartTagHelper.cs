@@ -28,7 +28,7 @@ public class ChartTagHelper : TagHelper
     public string BackgroundColor { get; set; } = "white";
 
     [HtmlAttributeName("datalabels")]
-    public DataLabelConfiguration DataLabelConfiguration { get; set; }
+    public DataLabelConfiguration? DataLabelConfiguration { get; set; }
 
     public ChartTagHelper(IDisplayHelper displayHelper, IShapeFactory factory)
     {
