@@ -31,7 +31,7 @@ public class DataLabelAlignmentConfiguration
     public double Offset { get; set; }
 
     [JsonPropertyName("font")]
-    public FontStyle Font { get; set; }
+    public FontStyle? Font { get; set; }
 
     private static string GetAlignment(DataLabelAlignment value) =>
         value switch
