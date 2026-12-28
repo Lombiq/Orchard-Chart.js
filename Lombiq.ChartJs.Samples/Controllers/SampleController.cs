@@ -121,7 +121,7 @@ public sealed class SampleController : Controller
     // Both of them can be filtered with a tag assigned to it. The tag comes from OC taxonomy.
     // It uses data from Income and Expense content types stored in db as dataset to it.
     // /Lombiq.ChartJs.Samples/Sample/History
-    public async Task<IActionResult> History(string incomeTag = null, string expenseTag = null)
+    public async Task<IActionResult> History(string? incomeTag = null, string? expenseTag = null)
     {
         if (!ModelState.IsValid) return BadRequest(ModelState);
 
@@ -171,13 +171,13 @@ public sealed class SampleController : Controller
             },
             IncomeTerms = await _contentManager.GetTaxonomyTermsDisplayTextsAsync(ContentItemIds.IncomeTagsTaxonomy),
             ExpenseTerms = await _contentManager.GetTaxonomyTermsDisplayTextsAsync(ContentItemIds.ExpenseTagsTaxonomy),
-            IncomeTag = incomeTag,
-            ExpenseTag = expenseTag,
+            IncomeTag = incomeTag ?? "*",
+            ExpenseTag = expenseTag ?? "*",
         });
         // NEXT STATION: Go to Views/History.cshtml.
     }
 
-    private async Task<IDictionary<DateTime, MonthlyTransaction>> GetMonthlyTransactionsAsync(string incomeTag, string expenseTag)
+    private async Task<IDictionary<DateTime, MonthlyTransaction>> GetMonthlyTransactionsAsync(string? incomeTag, string? expenseTag)
     {
         var incomeTagsFilter = (await GetItemIdsByTermIdAsync(ContentItemIds.IncomeTagsTaxonomy, incomeTag)).AsList();
         var expenseTagsFilter = (await GetItemIdsByTermIdAsync(ContentItemIds.ExpenseTagsTaxonomy, expenseTag)).AsList();
@@ -212,7 +212,7 @@ public sealed class SampleController : Controller
             .ToDictionary(monthly => monthly.Date);
     }
 
-    private async Task<IEnumerable<string>> GetItemIdsByTermIdAsync(string taxonomyId, string termId) =>
+    private async Task<IEnumerable<string>> GetItemIdsByTermIdAsync(string taxonomyId, string? termId) =>
         string.IsNullOrEmpty(termId)
             ? []
             : (await _orchardHelper.QueryCategorizedContentItemsAsync(query => query
@@ -221,9 +221,9 @@ public sealed class SampleController : Controller
                 .Select(taxIndex => taxIndex.ContentItemId);
 
     private Task<IReadOnlyList<NumericFieldIndex>> FindNumericFieldIndexesByTagsFilterAsync(
-        string incomeTag,
+        string? incomeTag,
         IEnumerable<string> incomeTagsFilter,
-        string expenseTag,
+        string? expenseTag,
         IEnumerable<string> expenseTagsFilter) => _session
         .QueryIndex<NumericFieldIndex>(
             index =>
@@ -241,9 +241,9 @@ public sealed class SampleController : Controller
             .ListReadOnlyAsync(_orchardHelper.HttpContext?.RequestAborted ?? default);
 
     private Task<IReadOnlyList<DateFieldIndex>> FindDateFieldIndexesByTagsFilterAsync(
-        string incomeTag,
+        string? incomeTag,
         IEnumerable<string> incomeTagsFilter,
-        string expenseTag,
+        string? expenseTag,
         IEnumerable<string> expenseTagsFilter) => _session
         .QueryIndex<DateFieldIndex>(
             index =>

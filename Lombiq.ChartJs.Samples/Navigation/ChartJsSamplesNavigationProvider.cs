@@ -17,7 +17,8 @@ public class ChartJsSamplesNavigationProvider : MainMenuNavigationProviderBase
 
     protected override void Build(NavigationBuilder builder)
     {
-        var context = _hca.HttpContext;
+        if (_hca.HttpContext is not { } context) return;
+
         builder
             .Add(T["ChartJs Samples"], builder => builder
                 .Add(T["Balance"], itemBuilder => itemBuilder
